@@ -4,6 +4,7 @@ Uso: ler_tiktok.py URL PASTA_NOVA. Imprime JSON: título, autor, fala, imagens s
 import json, re, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlparse
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
 
 def host_ok(u, donos=("tiktok.com",)):
@@ -13,7 +14,7 @@ def host_ok(u, donos=("tiktok.com",)):
 def baixar(url, saida, ck):
     r = subprocess.run(["curl", "-sSL", "--proto", "=https", "--proto-redir", "=https", "-m", "40", "--max-filesize", "80000000",
                         "-A", UA, "-b", ck, "-c", ck, "-e", "https://www.tiktok.com/", "-o", str(saida),
-                        "-w", "%{http_code} %{url_effective}", "--", url], capture_output=True, text=True)
+                        "-w", "%{http_code} %{url_effective}", "--", url], capture_output=True, text=True, encoding="utf-8", errors="replace")
     cod, _, final = r.stdout.partition(" ")
     if r.returncode or cod != "200": raise SystemExit(json.dumps({"erro": f"TikTok não respondeu ({cod or r.returncode})"}))
     return final
@@ -23,7 +24,7 @@ def post(url, pasta, ck):
     if not host_ok(final): raise SystemExit(json.dumps({"erro": "o link saiu do TikTok"}))
     if "/photo/" in final:
         final = baixar(final.split("?")[0].replace("/photo/", "/video/"), pasta / "p.html", ck)
-    m = re.search(r'__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', (pasta / "p.html").read_text(errors="replace"), re.S)
+    m = re.search(r'__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', (pasta / "p.html").read_text(encoding="utf-8", errors="replace"), re.S)
     d = json.loads(m[1])["__DEFAULT_SCOPE__"] if m else {}
     v = d.get("webapp.video-detail") or {}
     return final.split("?")[0], (v.get("itemInfo") or {}).get("itemStruct"), v.get("statusMsg")
@@ -38,7 +39,7 @@ def main():
     legs = sorted(video.get("subtitleInfos") or [], key=lambda c: c.get("Source") != "ASR")
     if legs:
         baixar(legs[0]["Url"], pasta / "fala.vtt", ck)
-        fala = " ".join(l for l in (pasta / "fala.vtt").read_text(errors="replace").splitlines()
+        fala = " ".join(l for l in (pasta / "fala.vtt").read_text(encoding="utf-8", errors="replace").splitlines()
                         if l.strip() and "-->" not in l and l.strip() != "WEBVTT")
     for n, x in enumerate((i.get("imagePost") or {}).get("images", [])):
         f = pasta / f"foto-{n+1:02}.jpg"; baixar(x["imageURL"]["urlList"][0], f, ck); imgs.append(str(f))

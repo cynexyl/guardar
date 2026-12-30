@@ -1,5 +1,5 @@
 # Como começa cada lista
-Crie a lista só se ela ainda não existir. Copie apenas o bloco dela.
+Crie a lista só se ela ainda não existir. Copie apenas o bloco dela. `[[Nota]]` é link do Obsidian e do Logseq; em outro app, use o formato dele.
 
 ## Álbuns para ouvir.md
 ```markdown
@@ -7,7 +7,7 @@ Crie a lista só se ela ainda não existir. Copie apenas o bloco dela.
 
 ## Para ouvir
 ```
-Linha: `- [ ] [Artista - Álbum](link do Apple Music) (ano) · [vídeo](URL)`
+Linha: `- [ ] [Artista - Álbum](link do serviço de música) (ano) · [vídeo](URL)`
 
 ## Jogos para jogar.md
 ```markdown

@@ -3,3 +3,6 @@ __pycache__/
 config.json
 feitos.txt
 falhas.txt
+telegram_token
+telegram_offset
+fila.txt

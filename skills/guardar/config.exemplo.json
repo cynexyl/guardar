@@ -1,6 +1,9 @@
 {
-  "cofre": "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/MeuCofre",
-  "fila": "~/Library/Mobile Documents/iCloud~is~workflow~my~workflows/Documents/guardar.txt",
+  "notas": { "tipo": "pasta", "onde": "~/Documents/Guardar" },
+  "musica": "nenhum",
+  "pais": "BR",
+  "telegram_chat": null,
+  "fila": null,
   "tipos": ["receita", "album", "jogo", "achado", "link"],
   "destinos": {
     "receita": "Receitas/",
