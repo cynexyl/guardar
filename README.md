@@ -34,8 +34,6 @@ Peça ao seu agente:
 
 Ele pergunta o que você usa, ajuda a montar a [entrada de links no celular](ENTRADA.md) e testa com um link. Nada é gravado nas suas notas antes do seu sim.
 
-Se o repositório estiver privado, aceite antes o convite do GitHub e entre com a sua conta no computador (`gh auth login`).
-
 ## Atualizar
 > Atualize ~/guardar com git pull e reinstale a skill guardar.
 

@@ -19,6 +19,7 @@ CAIXA, FEITOS, FALHAS, OFFSET = (CASA / n for n in ("fila.txt", "feitos.txt", "f
 def limpo(u):
     h = urlparse(u).hostname or ""
     if any(h == d or h.endswith("." + d) for d in ("instagram.com", "tiktok.com")): u = re.split(r"[?#]", u)[0].rstrip("/")
+    for c, x in (("'", "%27"), ("`", "%60"), ("$", "%24"), ("\\", "%5C")): u = u.replace(c, x)  # o link vai parar num comando do agente
     return u
 def urls(t): return re.findall(r'https?://[^\s<>"]+', t)
 def soma(f, u):
