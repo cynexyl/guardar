@@ -1,0 +1,13 @@
+{
+  "cofre": "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/MeuCofre",
+  "fila": "~/Library/Mobile Documents/iCloud~is~workflow~my~workflows/Documents/guardar.txt",
+  "tipos": ["receita", "album", "jogo", "achado", "link"],
+  "destinos": {
+    "receita": "Receitas/",
+    "album": "Listas/Álbuns para ouvir.md",
+    "jogo": "Listas/Jogos para jogar.md",
+    "achado": "Links/Achados.md",
+    "link": "Links/Links.md"
+  },
+  "autorizado_em": null
+}
