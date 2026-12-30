@@ -5,6 +5,7 @@ Você vê um Reel, um TikTok ou um link bom no celular, toca em **Compartilhar**
 |---|---|
 | Vídeo de receita | receita com ingredientes e preparo |
 | "5 discos para ouvir" | linhas na lista de álbuns, com link do seu serviço de música |
+| Os mesmos discos, se você quiser | as 3 faixas mais populares de cada um, numa [playlist](PLAYLIST.md) |
 | Vídeo de jogo | linha na lista de jogos |
 | Post com produtos | nota com link e preço de cada item |
 | Dica, projeto, artigo | nota com resumo, na lista de links |
@@ -41,6 +42,7 @@ Se o repositório estiver privado, aceite antes o convite do GitHub e entre com 
 Suas configurações ficam em `~/.guardar/` e não são tocadas.
 
 ## Limites conhecidos
+- A playlist automática só existe para Apple Music com Mac; nos outros casos, as faixas saem num arquivo para importar.
 - O computador precisa estar ligado para arquivar. Com o Telegram, os links esperam até 24 horas.
 - Post privado ou apagado não dá para ler. Após três tentativas, o agente desiste e avisa.
 - Carrossel de fotos do Instagram pode vir incompleto; a nota diz quando isso acontece.

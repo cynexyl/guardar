@@ -24,6 +24,7 @@ description: Arquiva nas notas da pessoa os Reels, TikToks e links que ela compa
 3. Copie `BASE/config.exemplo.json` para `~/.guardar/config.json` e preencha:
    - `notas.tipo`: `pasta` para Obsidian, Logseq ou Markdown puro, com o caminho em `notas.onde`. `app` para Notion e parecidos, com o nome da página ou base; só funciona se você tiver um conector desse app. Sem conector, ofereça uma pasta de Markdown. Quem não usa nada: crie uma pasta `Guardar` em Documentos, com o ok da pessoa.
    - `musica`: `apple`, `spotify`, `deezer`, `youtube` ou `nenhum`. `pais`: código de 2 letras.
+   - `playlist`: só se a pessoa guarda álbuns, pergunte se quer uma playlist com as faixas mais populares de cada um. `modo`: `atalho`, `arquivo` ou `nenhum`; veja `PLAYLIST.md`, na raiz do repositório. Configuração antiga sem este campo vale como `nenhum`.
    - `destinos`: olhe a estrutura das notas e prefira pastas que já existem.
 4. Monte a entrada de links com `ENTRADA.md`, na raiz do repositório. O Telegram serve para qualquer combinação de aparelhos.
 5. Mostre as pastas e listas que serão usadas e peça autorização para criar notas e acrescentar linhas sem pedir ok a cada link. Com o sim, grave a data em `autorizado_em`.
@@ -56,6 +57,12 @@ Antes de criar, procure nas notas o link e o título. Já existe: não crie de n
 
 - **Receita:** escreva a receita limpa, não a transcrição. Quantidade estimada leva `(estimado)`; se não der para cozinhar só com a nota, ponha a tag `incompleta` e um aviso no topo.
 - **Álbum:** `python3 BASE/scripts/musica.py "Artista Álbum" SERVICO PAIS`, com os valores do `config.json`. Use o link só se artista e álbum baterem. Link do tipo `busca` abre a pesquisa, não o álbum. O Deezer não informa o ano: confira em outra fonte ou deixe sem. O ano da loja pode ser de relançamento.
+- **Playlist (só para álbum novo na lista e `playlist.modo` diferente de `nenhum`):** depois de gravar o álbum:
+  1. Pegue o `apple_id` do álbum certo no `musica.py`. No Deezer ele vem vazio: rode o `musica.py` de novo com o serviço `nenhum`.
+  2. `python3 BASE/scripts/top_faixas.py APPLE_ID N PAIS`, com `N` de `playlist.por_album`. Acrescente as linhas ao fim de `~/.guardar/playlist.txt`, sem repetir as que já estão lá. `FALTAM`: use só as que vieram, não complete por conta própria.
+  3. Modo `arquivo`: pare aqui. Esvazie o arquivo só quando a pessoa disser que já importou.
+  4. Modo `atalho`: no fim da rodada, uma vez só, `shortcuts run "Guardar playlist" -i ~/.guardar/playlist.txt`, com limite de 60 segundos. Terminou sem erro: esvazie o arquivo. Travou ou deu erro: deixe as faixas lá para a próxima rodada com álbum novo e avise só na primeira vez. Sem erro quer dizer que a importação começou, não que terminou.
+  Falha na playlist não é falha do link: a nota já está pronta, então feche com `--feito`.
 - **Jogo:** confira o nome e o ano. Em dúvida entre dois, pergunte.
 - **Achado (produto para comprar):** uma nota com a tabela de itens e uma linha na lista Achados.
   - Procure cada item na loja que o post cita. Se o post traz o link, use esse.

@@ -2,6 +2,7 @@
   "notas": { "tipo": "pasta", "onde": "~/Documents/Guardar" },
   "musica": "nenhum",
   "pais": "BR",
+  "playlist": { "modo": "nenhum", "nome": "Guardar: para ouvir", "por_album": 3 },
   "telegram_chat": null,
   "fila": null,
   "tipos": ["receita", "album", "jogo", "achado", "link"],
